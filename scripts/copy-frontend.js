@@ -5,6 +5,11 @@ const rootDir = path.resolve(__dirname, '..');
 const sourceDir = path.join(rootDir, 'frontend');
 const targetDir = path.join(rootDir, 'public');
 
+if (!fs.existsSync(sourceDir)) {
+  console.error(`Build failed: missing frontend directory at ${sourceDir}`);
+  process.exit(1);
+}
+
 function copyRecursive(source, target) {
   const stat = fs.statSync(source);
 

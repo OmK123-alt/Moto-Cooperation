@@ -41,7 +41,7 @@ Notes:
 3. Use these settings:
    - Framework Preset: `Other`
    - Root Directory: `.`
-  - Build Command: `node scripts/copy-frontend.js`
+  - Build Command: `npm run build` (from `vercel.json`; copies `frontend/` → `public/`)
   - Output Directory: `public`
 4. Add required environment variables from section 1.
 5. Add optional variables from section 2 only if needed.
