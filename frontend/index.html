@@ -4,8 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MOTO COOPERATION</title>
+<script>
+  // Force legacy frontend assets/behavior to take priority.
+  window.__USE_LEGACY_FRONTEND__ = true;
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/shop.css">
+<link rel="stylesheet" href="css/contact.css">
+<link rel="stylesheet" href="css/footer.css">
+<style media="not all">
   :root {
     --red: #D42B2B;
     --red-bright: #FF1F1F;
@@ -995,6 +1008,16 @@
     }
   }
 </style>
+<!-- Re-apply legacy styles after inline styles so older frontend CSS takes precedence -->
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/shop.css">
+<link rel="stylesheet" href="css/contact.css">
+<link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
 
@@ -1039,10 +1062,14 @@
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg">
+<<<<<<< HEAD
     <video id="heroVideo" class="hero-video" autoplay muted loop playsinline>
       <source src="/assets/hero.mp4" type="video/mp4">
     </video>
     <div id="heroOverlay" class="hero-overlay"></div>
+=======
+    <div class="hero-overlay"></div>
+>>>>>>> db956a111928dbc296be9d11058bd5f140bc60a5
   </div>
   <div class="hero-grid"></div>
   <div class="hero-line"></div>
@@ -1343,6 +1370,7 @@
 </footer>
 
 <script>
+  if (!window.__USE_LEGACY_FRONTEND__) {
   function escapeHtml(s) {
     if (s == null) return '';
     return String(s)
@@ -1525,7 +1553,9 @@
       console.error('Could not reach server:', err);
     }
   }
-  initSite();
+  if (!window.__USE_LEGACY_FRONTEND__) {
+    initSite();
+  }
 
   // Mobile navigation
   (function initMobileNav() {
@@ -1663,6 +1693,68 @@
       a.style.color = a.getAttribute('href') === '#' + current ? 'var(--red)' : '';
     });
   });
+  }
+</script>
+
+<!-- Legacy frontend modules prioritized for page interactions -->
+<script src="js/events.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/cursor.js"></script>
+<script src="js/scroll.js"></script>
+<script>
+  // Legacy contact submission with backend persistence.
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('cfBtn');
+    const payload = {
+      id: 'c-' + Date.now(),
+      date: new Date().toLocaleString('en-IN'),
+      firstName: document.getElementById('cfFirst').value.trim(),
+      lastName: document.getElementById('cfLast').value.trim(),
+      email: document.getElementById('cfEmail').value.trim(),
+      phone: document.getElementById('cfPhone').value.trim(),
+      interest: document.getElementById('cfInterest').value,
+      message: document.getElementById('cfMessage').value.trim(),
+      status: 'new'
+    };
+
+    if (!payload.firstName || !payload.email) {
+      alert('Please fill in at least your First Name and Email.');
+      return;
+    }
+
+    if (btn) {
+      btn.textContent = 'SENDING...';
+      btn.style.background = '#555';
+      btn.disabled = true;
+    }
+
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (btn) {
+        btn.textContent = 'MESSAGE SENT';
+        btn.style.background = '#1a6b2a';
+      }
+      e.target.reset();
+    } catch (err) {
+      if (btn) {
+        btn.textContent = 'ERROR - TRY AGAIN';
+        btn.style.background = '#8b0000';
+      }
+    }
+
+    setTimeout(() => {
+      if (!btn) return;
+      btn.textContent = 'SEND MESSAGE →';
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 4000);
+  }
 </script>
 
 <!-- AUTH MODAL -->
